@@ -34,8 +34,10 @@ body:has(#login:not([hidden])){
 #unlock{margin-top:24px}
 #unlock label{display:block;margin:0 0 7px;font-weight:600;color:#d6e1e6}
 #password,#submit{display:block;width:100%;min-height:45px;padding:10px 13px;font:inherit;border-radius:6px}
-#password{background:#101b23;border:1px solid #667984;color:var(--steel-light)}
-#password:focus-visible,#submit:focus-visible{outline:2px solid #f3c395;outline-offset:3px}
+.secret{position:relative}
+#password{padding-right:104px;background:#101b23;border:1px solid #667984;color:var(--steel-light)}
+#reveal{position:absolute;right:5px;top:5px;height:35px;width:92px;font:inherit;font-size:13px;color:#d6e1e6;background:#24353f;border:0;border-radius:5px;cursor:pointer}
+#password:focus-visible,#submit:focus-visible,#reveal:focus-visible{outline:2px solid #f3c395;outline-offset:3px}
 #submit{margin-top:14px;background:var(--copper);color:#231a14;border:1px solid #f0bb90;font-weight:650;opacity:1}
 #submit:enabled:hover{background:#eeb686;cursor:pointer}
 #login #error{color:#ffb5a7}
@@ -65,7 +67,7 @@ body:has(#login:not([hidden])){
 <h1>Xpomatoru</h1></div>
 <p class="intro">Введите пароль для входа. Файлы раскроя остаются на вашем компьютере.</p>
 </header>
-<form id="unlock"><label for="password">Пароль</label><input id="password" type="password" required autocomplete="off"><button id="submit">Открыть</button></form><p id="error" role="alert"></p></main>
+<form id="unlock"><label for="password">Пароль</label><div class="secret"><input id="password" type="password" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button id="reveal" type="button" aria-controls="password">Показать</button></div><button id="submit">Открыть</button></form><p id="error" role="alert"></p></main>
 <header id="bar" hidden><span>Xpomatoru</span><span id="update" hidden>Вышла новая версия — сохраните проект и обновите страницу.</span><button id="refresh" hidden>Обновить страницу</button><button id="lock">Закрыть доступ</button></header>
 <iframe id="workspace" title="Программа раскроя" hidden></iframe>
 </body></html>

@@ -28,6 +28,21 @@ export function validateManifest(value, version) {
   }
   return value;
 }
+// Ключ по набранному паролю. Причина отказа — в reason: 'password' или 'damaged' (файл пришёл не тот или не весь).
+// Имя файла — его контрольная сумма, поэтому повреждение не выдаётся за неверный пароль.
+export async function openManifest(version, sealed, typed) {
+  const refuse = reason => { throw Object.assign(new Error(reason), {reason}); };
+  if (await sha256(sealed) + '.bin' !== version.manifest.blob) refuse('damaged');
+  // Телефон может добавить пробел в конце или записать «й» двумя знаками.
+  for (const password of new Set([typed, typed.trim(), typed.trim().normalize('NFC')])) {
+    const key = await derive(password, version.salt);
+    let raw;
+    try { raw = await decrypt(key, version.release, 'manifest', version.manifest.iv, sealed); } catch { continue; }
+    try { validateManifest(JSON.parse(new TextDecoder().decode(raw)), version); } catch { refuse('damaged'); }
+    return key;
+  }
+  return refuse('password');
+}
 export async function sha256(data) {
   return [...new Uint8Array(await crypto.subtle.digest('SHA-256',data))].map(n=>n.toString(16).padStart(2,'0')).join('');
 }
